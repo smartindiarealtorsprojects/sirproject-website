@@ -16,4 +16,4 @@ export const introConfig = {
  * document so the intro overlay never flashes for visitors who already
  * saw it this session, or who prefer reduced motion.
  */
-export const introGateScript = `(function(){try{var d=document.documentElement;var seen=sessionStorage.getItem('${introConfig.storageKey}');var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;d.setAttribute('data-intro',(seen||rm)?'done':'playing');}catch(e){document.documentElement.setAttribute('data-intro','done');}})();`;
+export const introGateScript = `(function(){try{var d=document.documentElement;var seen=sessionStorage.getItem('${introConfig.storageKey}');var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var adm=location.pathname.indexOf('/admin')===0;d.setAttribute('data-intro',(seen||rm||adm)?'done':'playing');}catch(e){document.documentElement.setAttribute('data-intro','done');}})();`;

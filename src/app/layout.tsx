@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { IntroSequence } from "@/components/animations/IntroSequence";
 import { EnquiryProvider } from "@/components/forms/EnquiryProvider";
 import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { Navbar } from "@/components/navigation/Navbar";
 import { introGateScript } from "@/lib/intro";
 import "@/styles/globals.css";
@@ -51,10 +52,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <EnquiryProvider>
-          <IntroSequence />
-          <Navbar />
+          <SiteChrome>
+            <IntroSequence />
+            <Navbar />
+          </SiteChrome>
           <main id="main">{children}</main>
-          <Footer />
+          <SiteChrome>
+            <Footer />
+          </SiteChrome>
         </EnquiryProvider>
       </body>
     </html>
