@@ -4,9 +4,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Headset, Layers, Leaf, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IllustrativeTag } from "@/components/ui/IllustrativeTag";
 import { LeafSprig } from "@/components/ui/LeafSprig";
-import { images, isGenerated } from "@/lib/images";
+import { images } from "@/lib/images";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -39,7 +38,6 @@ export function Hero() {
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ivory via-ivory/70 to-transparent md:h-1/3" />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-ivory via-ivory/75 to-transparent md:block" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ivory/80 to-transparent md:h-36 md:from-ivory/70" />
-        {isGenerated(img) && <IllustrativeTag className="absolute bottom-[22%] right-4 md:bottom-[18%] md:right-8" />}
       </div>
 
       {/* Soft foliage in the corners */}
